@@ -1,0 +1,445 @@
+/* GLOBAL RESET */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* PAGE BACKGROUND */
+body {
+  background: #020617;
+  color: #e5e7eb;
+  display: flex;
+  justify-content: center;
+  padding: 18px;
+}
+
+/* APP SHELL */
+.app {
+  width: 100%;
+  max-width: 900px;
+  background: #020617;
+  border-radius: 20px;
+  padding: 18px 18px 26px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  border: 1px solid #1f2937;
+}
+
+/* HEADER */
+.app-header {
+  margin-bottom: 10px;
+}
+
+.app-header h1 {
+  font-size: 1.8rem;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: #9ca3af;
+}
+
+/* TOP NAVIGATION */
+.top-nav {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0 16px;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  border-radius: 999px;
+  border: 1px solid #1f2937;
+  background: #020617;
+  color: #e5e7eb;
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.08s ease;
+}
+
+.nav-btn:hover {
+  background: #0b1120;
+  transform: translateY(-1px);
+}
+
+.nav-active {
+  background: linear-gradient(135deg, #2563eb, #22c55e);
+  border-color: transparent;
+}
+
+/* GENERIC VIEW LAYOUT */
+.view {
+  margin-top: 6px;
+}
+
+.screen-title {
+  font-size: 1.4rem;
+  margin-bottom: 4px;
+}
+
+.detail-meta {
+  font-size: 0.9rem;
+  color: #9ca3af;
+}
+
+/* BUTTONS */
+.primary-btn,
+.secondary-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.1s;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #2563eb, #22c55e);
+  color: white;
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.4);
+}
+
+.primary-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 34px rgba(37, 99, 235, 0.5);
+}
+
+.secondary-btn {
+  background: #020617;
+  color: #e5e7eb;
+  border: 1px solid #374151;
+}
+
+.secondary-btn:hover {
+  opacity: 0.9;
+}
+
+/* Danger button (Clear all) */
+.danger-btn {
+  border-color: #b91c1c;
+  color: #fecaca;
+}
+
+.danger-btn:hover {
+  background: #7f1d1d;
+  color: #fee2e2;
+}
+
+/* HOME: MODE CARDS */
+.mode-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.mode-card {
+  background: #020617;
+  border-radius: 14px;
+  border: 1px solid #1f2937;
+  padding: 12px 14px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+}
+
+.mode-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.mode-card p {
+  font-size: 0.88rem;
+  color: #9ca3af;
+  margin-bottom: 10px;
+}
+
+@media (min-width: 700px) {
+  .mode-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Clear section on Home */
+.clear-section {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* SECTION HEADER (TRAVEL / EXPENSES) */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: flex-end;
+  margin-bottom: 10px;
+}
+
+/* TRIP LIST & CARDS */
+.trips-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trip-card {
+  background: #020617;
+  border-radius: 14px;
+  padding: 12px 14px;
+  border: 1px solid #1f2937;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.trip-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+}
+
+.trip-card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 3px;
+}
+
+.trip-dates {
+  font-size: 0.78rem;
+  color: #9ca3af;
+  margin-bottom: 4px;
+}
+
+.trip-budget {
+  font-size: 0.86rem;
+  margin-bottom: 8px;
+}
+
+/* Progress bar */
+.progress-bar {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: #020617;
+  border: 1px solid #111827;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #22c55e, #eab308, #ef4444);
+}
+
+/* Small muted text */
+.small-note {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  margin-top: 6px;
+}
+
+/* TRAVEL DETAIL LAYOUT */
+.travel-detail {
+  margin-top: 10px;
+}
+
+.back-btn {
+  margin-bottom: 8px;
+}
+
+/* Budget section inside detail */
+.detail-budget {
+  margin-bottom: 14px;
+}
+
+.detail-budget h3 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.detail-budget p {
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+/* Two-column layout for Travel Plan + Expenses */
+.detail-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 700px) {
+  .detail-sections {
+    flex-direction: row;
+  }
+}
+
+.detail-column {
+  flex: 1;
+  background: #020617;
+  border-radius: 12px;
+  padding: 10px 12px;
+  border: 1px solid #1f2937;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  margin-bottom: 10px;
+}
+
+#travelDetailNotes {
+  width: 100%;
+  min-height: 120px;
+  background: #020617;
+  border-radius: 10px;
+  border: 1px solid #374151;
+  padding: 8px 10px;
+  color: #e5e7eb;
+  font-size: 0.9rem;
+  resize: vertical;
+}
+
+/* FORMS & INPUTS */
+label {
+  font-size: 0.84rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+  background: #020617;
+  border: 1px solid #374151;
+  padding: 7px 9px;
+  border-radius: 8px;
+  color: #e5e7eb;
+  font-size: 0.9rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+/* Reusable two-column layout */
+.two-column {
+  display: flex;
+  gap: 8px;
+}
+
+.two-column > * {
+  flex: 1;
+}
+
+/* Expense forms */
+.expense-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.expense-form input[type="text"],
+.expense-form select,
+.expense-form input[type="number"],
+.expense-form input[type="date"] {
+  flex: 1 1 100%;
+}
+
+@media (min-width: 700px) {
+  .expense-form input[name="label"] {
+    flex: 2 1 40%;
+  }
+  .expense-form select {
+    flex: 1 1 20%;
+  }
+  .expense-form input[name="amount"],
+  .expense-form input[name="date"] {
+    flex: 1 1 20%;
+  }
+}
+
+/* Expense list */
+.expense-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+}
+
+.expense-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.expense-item span.label {
+  color: #e5e7eb;
+}
+
+.expense-item span.meta {
+  color: #9ca3af;
+  font-size: 0.8rem;
+}
+
+/* MODAL (NEW TRIP)  */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;             /* visible state (overridden by .hidden) */
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.7);
+  z-index: 50;
+}
+
+.modal-content {
+  background: #020617;
+  padding: 16px 16px 16px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid #1f2937;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+}
+
+.modal-content h2 {
+  margin-bottom: 10px;
+}
+
+#newTripForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-actions {
+  margin-top: 8px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* CURRENCY CONVERTER  */
+.converter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.converter-result {
+  margin-top: 10px;
+  font-size: 0.96rem;
+}
+
+/* HIDDEN UTILITY (IMPORTANT FIX) */
+/* Must come AFTER .modal, .view, etc. to override their display */
+.hidden {
+  display: none !important;
+}
+

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TBEPlanner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- App Header -->
+    <header class="app-header">
+      <h1>TBEPlanner</h1>
+      <p class="subtitle">T — Travel • B — Budget • E — Expenses</p>
+    </header>
+
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+      <button class="nav-btn nav-active" data-view="homeView">Home</button>
+      <button class="nav-btn" data-view="travelView">Travel Planner</button>
+      <button class="nav-btn" data-view="expensesView">Expense Tracker</button>
+      <button class="nav-btn" data-view="converterView">Currency Converter</button>
+    </nav>
+
+    <!-- Main content -->
+    <main>
+      <!-- HOME: choose mode -->
+      <section id="homeView" class="view">
+        <h2 class="screen-title">What do you want to do?</h2>
+        <div class="mode-cards">
+          <article class="mode-card">
+            <h3>Plan a trip</h3>
+            <p>Set a trip budget in your preferred currency, add travel notes, and track trip expenses.</p>
+            <button class="primary-btn go-view" data-target="travelView">
+              Go to Travel Planner
+            </button>
+          </article>
+
+          <article class="mode-card">
+            <h3>Calculate household expenses</h3>
+            <p>Create a monthly/general budget and log daily expenses in any base currency.</p>
+            <button class="primary-btn go-view" data-target="expensesView">
+              Go to Expense Tracker
+            </button>
+          </article>
+
+          <article class="mode-card">
+            <h3>Convert currencies</h3>
+            <p>Quickly convert between EUR, USD, INR, GBP, JPY and KWD.</p>
+            <button class="secondary-btn go-view" data-target="converterView">
+              Open Currency Converter
+            </button>
+          </article>
+        </div>
+
+        <div class="clear-section">
+          <button id="clearAllDataBtn" class="secondary-btn danger-btn">
+            Clear all data
+          </button>
+          <p class="small-note">
+            This will delete all trips and expenses stored in this browser.
+          </p>
+        </div>
+      </section>
+
+      <!-- TRAVEL PLANNER VIEW -->
+      <section id="travelView" class="view hidden">
+        <!-- Travel list -->
+        <section id="travelHome">
+          <div class="section-header">
+            <div>
+              <h2 class="screen-title">Travel Planner</h2>
+              <p class="detail-meta">
+                Plan trips and track expenses against a single trip budget in your chosen currency.
+              </p>
+            </div>
+            <button id="openNewTripModal" class="primary-btn">+ New Trip</button>
+          </div>
+
+          <div id="travelTripsList" class="trips-list"></div>
+
+          <p class="small-note">
+            Tip: Click on a trip card to view details, travel notes and trip expenses.
+          </p>
+        </section>
+
+        <!-- Travel detail -->
+        <section id="travelDetail" class="hidden travel-detail">
+          <button id="backToTravelHome" class="secondary-btn back-btn">← Back to trips</button>
+
+          <h2 id="travelDetailName" class="screen-title">Trip Name</h2>
+          <p id="travelDetailMeta" class="detail-meta">Destination • Dates</p>
+
+          <!-- Budget summary -->
+          <section class="detail-budget">
+            <h3>Trip Budget Summary</h3>
+            <p id="travelDetailBudgetText">
+              Budget: 0 • Spent: 0 • Remaining: 0
+            </p>
+            <div class="progress-bar">
+              <div id="travelDetailBudgetProgress" class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </section>
+
+          <!-- Two columns: travel notes + expenses -->
+          <div class="detail-sections">
+            <!-- Travel plan -->
+            <section class="detail-column">
+              <h3>Travel Plan</h3>
+              <p class="small-note">
+                Use this to write rough itinerary, places to visit, reminders, etc.
+              </p>
+              <textarea id="travelDetailNotes" placeholder="Day 1: Arrival...
+Day 2: City tour..."></textarea>
+            </section>
+
+            <!-- Trip expenses -->
+            <section class="detail-column">
+              <h3>Trip Expenses</h3>
+              <form id="tripExpenseForm" class="expense-form">
+                <input type="text" name="label" placeholder="What did you spend on?" required />
+                <input type="number" name="amount" min="0" step="0.01" placeholder="Amount" required />
+                <input type="date" name="date" />
+                <button type="submit" class="primary-btn">Add</button>
+              </form>
+              <ul id="tripExpenseList" class="expense-list"></ul>
+            </section>
+          </div>
+        </section>
+      </section>
+
+      <!-- NEW TRIP MODAL -->
+      <div id="newTripModal" class="modal hidden">
+        <div class="modal-content">
+          <h2>Create New Trip</h2>
+          <form id="newTripForm">
+            <label>
+              Trip Name
+              <input type="text" name="name" required placeholder="e.g. Paris Weekend" />
+            </label>
+            <label>
+              Destination
+              <input type="text" name="destination" required placeholder="City / Country" />
+            </label>
+            <div class="two-column">
+              <label>
+                Start Date
+                <input type="date" name="startDate" required />
+              </label>
+              <label>
+                End Date
+                <input type="date" name="endDate" required />
+              </label>
+            </div>
+            <div class="two-column">
+              <label>
+                Total Budget
+                <input type="number" name="budget" min="0" required placeholder="e.g. 800" />
+              </label>
+              <label>
+                Currency
+                <select name="currency" required>
+                  <option value="EUR">EUR — Euro</option>
+                  <option value="USD">USD — US Dollar</option>
+                  <option value="INR">INR — Indian Rupee</option>
+                  <option value="GBP">GBP — British Pound</option>
+                  <option value="JPY">JPY — Japanese Yen</option>
+                  <option value="KWD">KWD — Kuwaiti Dinar</option>
+                </select>
+              </label>
+            </div>
+            <div class="modal-actions">
+              <button type="button" id="cancelNewTrip" class="secondary-btn">Cancel</button>
+              <button type="submit" class="primary-btn">Save Trip</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- GENERAL EXPENSE TRACKER VIEW -->
+      <section id="expensesView" class="view hidden">
+        <div class="section-header">
+          <div>
+            <h2 class="screen-title">Expense Tracker</h2>
+            <p class="detail-meta">
+              Use this for household, monthly or general budgets in any base currency.
+            </p>
+          </div>
+        </div>
+
+        <!-- Overall budget -->
+        <section class="detail-budget">
+          <h3>Overall Budget</h3>
+          <div class="two-column">
+            <label>
+              Budget Amount
+              <input type="number" id="generalBudgetInput" min="0" placeholder="e.g. 1000" />
+            </label>
+            <label>
+              Currency
+              <select id="generalCurrencySelect">
+                <option value="EUR">EUR — Euro</option>
+                <option value="USD">USD — US Dollar</option>
+                <option value="INR">INR — Indian Rupee</option>
+                <option value="GBP">GBP — British Pound</option>
+                <option value="JPY">JPY — Japanese Yen</option>
+                <option value="KWD">KWD — Kuwaiti Dinar</option>
+              </select>
+            </label>
+          </div>
+          <button id="setGeneralBudgetBtn" class="primary-btn" style="margin-top: 6px;">
+            Set Budget
+          </button>
+          <p id="generalBudgetText" style="margin-top: 6px;">
+            Budget: 0 • Spent: 0 • Remaining: 0
+          </p>
+          <div class="progress-bar">
+            <div id="generalBudgetProgress" class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </section>
+
+        <!-- Expense form -->
+        <section class="detail-column">
+          <h3>Add Expense</h3>
+          <p class="small-note">All amounts will be treated as the selected base currency above.</p>
+          <form id="generalExpenseForm" class="expense-form">
+            <input type="text" name="label" placeholder="Expense description" required />
+            <select name="category">
+              <option value="Food">Food</option>
+              <option value="Rent">Rent</option>
+              <option value="Transport">Transport</option>
+              <option value="Utilities">Utilities</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Other">Other</option>
+            </select>
+            <input type="number" name="amount" min="0" step="0.01" placeholder="Amount" required />
+            <input type="date" name="date" />
+            <button type="submit" class="primary-btn">Add</button>
+          </form>
+
+          <ul id="generalExpenseList" class="expense-list"></ul>
+        </section>
+      </section>
+
+      <!-- CURRENCY CONVERTER VIEW -->
+      <section id="converterView" class="view hidden">
+        <h2 class="screen-title">Currency Converter</h2>
+        <p class="detail-meta small-note">
+          Rates are static demo values (for UI/UX). In a real app you'd use a live API.
+        </p>
+
+        <section class="detail-column">
+          <form id="currencyForm" class="converter-form">
+            <label>
+              Amount
+              <input type="number" id="convAmount" min="0" step="0.01" value="1" />
+            </label>
+            <div class="two-column">
+              <label>
+                From
+                <select id="convFrom">
+                  <option value="EUR">EUR — Euro</option>
+                  <option value="USD">USD — US Dollar</option>
+                  <option value="INR">INR — Indian Rupee</option>
+                  <option value="GBP">GBP — British Pound</option>
+                  <option value="JPY">JPY — Japanese Yen</option>
+                  <option value="KWD">KWD — Kuwaiti Dinar</option>
+                </select>
+              </label>
+              <label>
+                To
+                <select id="convTo">
+                  <option value="USD">USD — US Dollar</option>
+                  <option value="EUR">EUR — Euro</option>
+                  <option value="INR">INR — Indian Rupee</option>
+                  <option value="GBP">GBP — British Pound</option>
+                  <option value="JPY">JPY — Japanese Yen</option>
+                  <option value="KWD">KWD — Kuwaiti Dinar</option>
+                </select>
+              </label>
+            </div>
+            <button type="submit" class="primary-btn">Convert</button>
+          </form>
+
+          <p id="convResult" class="converter-result">
+            Enter an amount and convert between currencies.
+          </p>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
